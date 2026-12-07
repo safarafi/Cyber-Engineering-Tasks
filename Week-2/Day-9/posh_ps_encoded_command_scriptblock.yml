@@ -1,0 +1,29 @@
+title: PowerShell Encoded Command in Script Block
+id: 10b86898-a8a0-418c-a06b-feb4a0fb3bbc
+status: test
+description: Detects PowerShell Script Block Logging entries (Event ID 4104) that contain the -EncodedCommand parameter or its common short forms. Encoded commands are widely used to hide malicious payloads.
+references:
+    - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows
+    - https://attack.mitre.org/techniques/T1059/001/
+author: Safa Muhamed Rafi
+date: 2026-11-23
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.defense-evasion
+    - attack.t1027
+logsource:
+    product: windows
+    service: powershell
+detection:
+    selection:
+        EventID: 4104
+        ScriptBlockText|contains:
+            - '-EncodedCommand'
+            - '-enc '
+            - '-ec '
+    condition: selection
+falsepositives:
+    - Legitimate admin or deployment scripts that pass encoded commands
+    - Software installers and management agents (SCCM, Intune, RMM tools)
+level: medium

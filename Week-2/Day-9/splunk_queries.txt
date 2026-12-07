@@ -1,0 +1,5 @@
+(source IN ("WinEventLog:Microsoft-Windows-PowerShell/Operational", "WinEventLog:PowerShellCore/Operational")) (Channel IN ("Microsoft-Windows-PowerShell/Operational", "PowerShellCore/Operational")) EventCode=4104 (ScriptBlockText IN ("*-EncodedCommand*", "*-enc *", "*-ec *"))
+
+source="WinEventLog:Microsoft-Windows-Windows Defender/Operational" Channel="Microsoft-Windows-Windows Defender/Operational" EventCode=5001
+
+source="WinEventLog:Security" Channel="Security" (EventCode=4720 OR (EventCode=4732 TargetSid="S-1-5-32-544"))

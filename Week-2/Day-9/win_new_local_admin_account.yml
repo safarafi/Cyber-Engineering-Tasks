@@ -1,0 +1,28 @@
+title: New Local User Created or Added to Local Administrators
+id: edd5c044-473c-4f8d-bbb7-a9ef893df712
+status: test
+description: Detects creation of a local user account (Event 4720) and addition of a member to the built-in Administrators group (Event 4732). Seeing both for the same account in a short time suggests a new local admin was created, a common persistence technique.
+references:
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4720
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4732
+    - https://attack.mitre.org/techniques/T1136/001/
+author: Safa Muhamed Rafi
+date: 2026-11-23
+tags:
+    - attack.persistence
+    - attack.t1136.001
+    - attack.t1098
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_user_created:
+        EventID: 4720
+    selection_admin_added:
+        EventID: 4732
+        TargetSid: 'S-1-5-32-544'
+    condition: 1 of selection_*
+falsepositives:
+    - Legitimate IT provisioning of local accounts
+    - Imaging or deployment tooling creating a local admin during setup
+level: high

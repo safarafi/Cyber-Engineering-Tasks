@@ -1,0 +1,5 @@
+(Channel:(Microsoft\-Windows\-PowerShell\/Operational OR PowerShellCore\/Operational)) AND (EventID:4104 AND (ScriptBlockText:(*\-EncodedCommand* OR *\-enc\ * OR *\-ec\ *)))
+
+Channel:"Microsoft\-Windows\-Windows Defender\/Operational" AND EventID:5001
+
+Channel:Security AND (EventID:4720 OR (EventID:4732 AND TargetSid:S\-1\-5\-32\-544))
